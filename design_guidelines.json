@@ -1,0 +1,104 @@
+{
+  "theme_archetype": "Archetype 4 (Swiss & High-Contrast) - Technical & Industrial Variant",
+  "domain": "Utility / Generator Management (B2B SaaS / Field Ops)",
+  "emotional_tone": "Authority, Precision, Robustness, Operational Transparency",
+  "rtl_guidelines": {
+    "direction": "rtl",
+    "css_properties": "CRITICAL: Never use physical directional margins/padding like 'ml-', 'pr-', 'pl-', 'mr-'. You MUST use logical properties: 'ms-' (margin-inline-start), 'me-' (margin-inline-end), 'ps-' (padding-inline-start), 'pe-' (padding-inline-end), 'border-s-', 'border-e-'.",
+    "typography_tracking": "CRITICAL: Do not use letter-spacing (tracking). Set 'tracking-normal' everywhere. Arabic is a cursive script; adding letter spacing breaks the ligatures and renders the text unreadable."
+  },
+  "typography": {
+    "font_family_headings": "Tajawal",
+    "font_family_body": "IBM Plex Sans Arabic",
+    "font_pairing_strategy": "Tajawal for primary navigation, page titles, and major UI components. IBM Plex Sans Arabic for all data tables, KPI numbers, and dense information areas to ensure maximum legibility.",
+    "sizes": {
+      "h1": "text-4xl font-bold leading-tight",
+      "h2": "text-2xl font-semibold leading-snug",
+      "h3": "text-xl font-medium",
+      "h4": "text-lg font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm",
+      "data": "text-sm font-mono"
+    }
+  },
+  "colors": {
+    "light_mode": {
+      "background": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "border": "#E5E5E5",
+      "text_primary": "#111111",
+      "text_secondary": "#666666"
+    },
+    "dark_mode": {
+      "background": "#0A0A0A",
+      "surface": "#141414",
+      "border": "#2A2A2A",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#A0A0A0"
+    },
+    "brand_accents": {
+      "primary": "#FF5E00",
+      "primary_hover": "#E65400",
+      "success": "#00C853",
+      "error": "#FF1744",
+      "warning": "#FFC400"
+    },
+    "usage_rules": "Use the Primary color (Voltage Orange) strictly for CTAs, active states, and critical highlights. Do not use gradients. UI should be 90% monochrome to allow the data and signal colors (Orange/Green/Red) to stand out. Avoid standard SaaS blue or AI purple completely."
+  },
+  "spacing_and_layout": {
+    "grid_system": "Mode B: 'The Control Room' Grid. Dense, data-heavy, maximizing viewport space. Use tight gaps (gap-4 or gap-6).",
+    "surface_treatment": "Grid Borders ('Technical' Look). Use sharp 1px borders for all cards and widgets. Do not use soft box-shadows. Cards in light mode should be flat white with a 1px solid gray border. In dark mode, flat deep gray with 1px lighter gray border.",
+    "padding": "Use generous internal padding for containers (p-6) to let data breathe, but keep grid gaps tight."
+  },
+  "components": {
+    "buttons": "Sharp corners or very slight rounding (rounded-sm). High contrast. Primary buttons must be Voltage Orange.",
+    "tables": "Heavy usage of Shadcn Table. Zebra striping or clear bottom borders for rows. Align numbers to the left (LTR) even in RTL layouts if they represent universal metrics, but keep Arabic text aligned right. Ensure dense variants are available for large datasets.",
+    "inputs": "Shadcn Form inputs. Focus state must ring with Primary (Voltage Orange).",
+    "charts": "Recharts. Use monochrome lines/bars with Voltage Orange and Signal Green accents to match the Swiss aesthetic. No default Recharts color palettes.",
+    "badges": "Flat with sharp borders. (e.g., Active: border-green-500 text-green-600 bg-transparent)."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "usage": "Use crisp, consistent stroke widths. Avoid emojis."
+  },
+  "media": {
+    "login_hero_bg": {
+      "url": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2ODh8MHwxfHNlYXJjaHwxfHxwb3dlciUyMGdyaWQlMjBlbGVjdHJpY2FsJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzgwNTY0NjgzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Transmission towers at sunset. Perfect for the login page background of an Iraqi generator management platform, conveying energy and scale."
+    },
+    "industrial_texture": {
+      "url": "https://images.pexels.com/photos/17150688/pexels-photo-17150688.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Abstract perspective of a steel power tower against the sky. Good for high-contrast technical textures."
+    },
+    "avatar_placeholder": {
+      "url": "https://ui-avatars.com/api/?name=User&background=111111&color=FF5E00",
+      "description": "Default avatar for subscribers and staff."
+    }
+  },
+  "testing": {
+    "data_testid_instructions": "CRITICAL: All interactive and key informational elements MUST include a data-testid attribute in kebab-case. Example: data-testid='login-submit-button', data-testid='generator-status-badge'."
+  },
+  "arabic_terminology_map": {
+    "dashboard": "الرئيسية (Al-Ra'isiya)",
+    "subscribers": "المشتركين (Al-Mushtarikin)",
+    "generators": "المولدات (Al-Muwallidat)",
+    "billing": "الحسابات والفواتير (Al-Hisabat wal-Fawatir)",
+    "collection": "الجباية (Al-Jibaya)",
+    "maintenance": "الصيانة والأعطال (Al-Siyana wal-A'tal)",
+    "fuel": "الوقود (Al-Waqud)",
+    "reports": "التقارير (Al-Taqarir)",
+    "ai_assistant": "المساعد الذكي (Al-Musa'id Al-Thaki)"
+  },
+  "instructions_to_main_agent": [
+    "Build the dashboard using a layout with a persistent sidebar (Right side for RTL) and top header.",
+    "Implement theme toggling (Light/Dark) via standard Tailwind dark mode (class strategy), checking window.matchMedia('(prefers-color-scheme: dark)') on init and saving to localStorage.",
+    "Use Shadcn UI extensively but remove border-radius to achieve a sharp, 'control room' technical look.",
+    "Ensure the Google Sign-In button is cleanly integrated on the login page.",
+    "For the Subscriber Management page, include a data table and an 'Export to Excel' button.",
+    "For the Maps view, implement a placeholder using standard HTML/CSS grid or a basic Leaflet map if needed, but ensure it clearly indicates 'Subscriber Map View'.",
+    "Adhere strictly to logical CSS properties (ms-, me-, ps-, pe-) for RTL support.",
+    "Do NOT use generic Inter font. Import Tajawal and IBM Plex Sans Arabic from Google Fonts.",
+    "Apply data-testid to every button, link, and major div.",
+    "Create the app in React (.js files) using Vite or CRA setup as provided in the environment."
+  ]
+}
